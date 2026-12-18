@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UBS - Espace Client</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/modern-hsbc.css">
+  <script src="../../cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="../../unpkg.com/ionicons%405.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="../../unpkg.com/ionicons%405.5.2/dist/ionicons/ionicons.js"></script>
+
+  <!-- ✅ Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/UBS_Logo.png" />
+  <link rel="apple-touch-icon" href="assets/images/UBS_Logo.png" />
+
+  <style>
+:root {
+ --primary-color: #DB0011;      /* Rouge UBS */
+ --secondary-color: #A8000D;    /* Rouge foncé UBS */
+ --accent-color: #FF1E2D;       /* Rouge clair pour les accents */
+ --success-color: #2ecc71;
+ --danger-color: #e74c3c;
+ --background-color: #ffffff;   /* Fond blanc */
+ --bg-soft: #f5f5f5;
+ --card-background: #ffffff;
+ --text-primary: #2c3e50;
+ --text-secondary: #6c757d;
+ --border-radius: 0.25rem;
+ --box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background: #ffffff;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Fond décoratif très léger (comme index.html) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(219, 0, 17, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(168, 0, 13, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(219, 0, 17, 0.02) 0%, transparent 50%);
+  animation: float 6s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Header (Correction pour mobile et PC) */
+.header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bank-logo {
+  height: 35px; /* Légèrement plus petit pour mobile */
+  width: auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
+}
+
+.logout-btn {
+  background: linear-gradient(135deg, #DB0011 0%, #A8000D 100%);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(219, 0, 17, 0.2);
+}
+
+/* Main Content */
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Profile Card */
+.profile-card {
+  background: var(--card-background);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: var(--box-shadow);
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.profile-info h2 {
+  color: var(--primary-color);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.balance-info {
+  text-align: right;
+}
+
+.total-balance {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.25rem;
+}
+
+.balance-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Account Cards */
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 2rem;
+}
+
+.account-card {
+  background: var(--card-background);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--box-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.account-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.account-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-icon {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+}
+
+.balance {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.positive {
+  color: var(--success-color);
+}
+
+.negative {
+  color: var(--danger-color);
+}
+
+.card-details {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Charts Container — chaque graphique prend toute la largeur */
+.charts-container {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.chart-card {
+  background: var(--card-background);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--box-shadow);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.chart-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chart-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chart-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.chart-container {
+  position: relative;
+  height: 360px;
+}
+
+/* ✅ RESPONSIVE : Correction pour mobile */
+@media (max-width: 768px) {
+  .header {
+    padding: 0.8rem 1rem; /* Réduit le padding sur mobile */
+  }
+
+  .bank-logo {
+    height: 30px; /* Logo plus petit pour tenir dans la barre */
+  }
+
+  .logout-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .main-container {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+  }
+  
+  /* ✅ On empile les éléments du profil sur mobile */
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .balance-info {
+    text-align: center; /* Centre le solde */
+  }
+
+  .total-balance {
+    font-size: 2rem; /* Réduit la taille du solde */
+  }
+  
+  .charts-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container {
+    height: 300px;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-title">
+      <img src="assets/images/UBS_Logo.png" alt="UBS" class="bank-logo">
+    </div>
+    <div class="user-menu">
+      <button class="logout-btn" onclick="deconnexion()">
+        <i class="fas fa-sign-out-alt"></i>
+        Déconnexion
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="profile-info">
+          <h2>LAMBERT THAUVIN</h2>
+          <div class="location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Bern, Suisse</span>
+          </div>
+          <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+            Gestionnaire: <span style="color: var(--accent-color)">Patrick Lecomte</span>
+          </p>
+          <p style="color: var(--text-secondary);" id="lastConnection">
+            Dernière connexion: <span></span>
+          </p>
+        </div>
+        <div class="balance-info">
+          <div class="total-balance">550 000,00 €</div>
+          <div class="balance-label">Patrimoine total</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="account-grid">
+      <div class="account-card">
+        <div class="card-header">
+          <h3 class="card-title">Compte Courant</h3>
+          <i class="fas fa-credit-card card-icon"></i>
+        </div>
+        <div class="balance positive">0,00 €</div>
+        <div class="card-details">N° **** **** **** 1234</div>
+      </div>
+
+      <div class="account-card">
+        <div class="card-header">
+          <h3 class="card-title">Épargne Livret A</h3>
+          <i class="fas fa-piggy-bank card-icon"></i>
+        </div>
+        <div class="balance positive">0,00 €</div>
+        <div class="card-details">Taux: 3,00% par an</div>
+      </div>
+
+      <div class="account-card">
+        <div class="card-header">
+          <h3 class="card-title">Assurance Vie</h3>
+          <i class="fas fa-shield-alt card-icon"></i>
+        </div>
+        <div class="balance positive">0,00 €</div>
+        <div class="card-details">Rendement: +4,2% cette année</div>
+      </div>
+
+      <div class="account-card">
+        <div class="card-header">
+          <h3 class="card-title">Prêt Immobilier</h3>
+          <i class="fas fa-home card-icon"></i>
+        </div>
+        <div class="balance negative">0,00 €</div>
+        <div class="card-details">Échéance: 24 mois restants</div>
+      </div>
+    </div>
+
+    <div class="charts-container">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Évolution des comptes</h3>
+            <div class="chart-subtitle">12 derniers mois — patrimoine total en €</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="balanceChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Répartition du patrimoine</h3>
+            <div class="chart-subtitle">Répartition actuelle en %</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="distributionChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Menu de navigation -->
+  <nav class="nav-menu">
+      <a href="solde.html" class="nav-item active">
+          <i class="fas fa-chart-line"></i>
+          <span>Comptes</span>
+      </a>
+      <a href="virement.html" class="nav-item">
+          <i class="fas fa-exchange-alt"></i>
+          <span>Virements</span>
+      </a>
+      <a href="historique.html" class="nav-item">
+          <i class="fas fa-history"></i>
+          <span>Historique</span>
+      </a>
+      <a href="cartes.html" class="nav-item">
+          <i class="fas fa-credit-card"></i>
+          <span>Cartes</span>
+      </a>
+      <a href="rib.html" class="nav-item">
+          <i class="fas fa-file-alt"></i>
+          <span>RIB</span>
+      </a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    // Fonction de déconnexion
+    function deconnexion() {
+      Swal.fire({
+        title: 'Confirmer la déconnexion',
+        text: 'Êtes-vous sûr de vouloir vous déconnecter ?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#DB0011',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Oui, déconnecter',
+        cancelButtonText: 'Annuler'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = 'connexion.html';
+        }
+      });
+    }
+
+    // Mise à jour de la date de dernière connexion
+    const updateLastConnection = () => {
+      const now = new Date();
+      const options = { 
+        day: '2-digit', 
+        month: '2-digit', 
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      };
+      document.querySelector('#lastConnection span').textContent = 
+        now.toLocaleDateString('fr-FR', options);
+    };
+    updateLastConnection();
+
+    // ✅ Graphique 1 : Évolution des comptes (12 mois, données réalistes)
+    const balanceCtx = document.getElementById('balanceChart').getContext('2d');
+    const balanceChart = new Chart(balanceCtx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
+        datasets: [
+          {
+            label: 'Patrimoine total',
+            data: [538000, 541500, 544200, 542800, 546900, 549300, 547600, 551200, 553800, 550400, 548900, 550000],
+            borderColor: '#DB0011',
+            backgroundColor: 'rgba(219, 0, 17, 0.10)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#DB0011',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 7
+          },
+          {
+            label: 'Compte courant',
+            data: [1200, 950, 1100, 1050, 950, 879, 1240, 1380, 1120, 980, 1060, 1150],
+            borderColor: '#A8000D',
+            backgroundColor: 'rgba(168, 0, 13, 0.05)',
+            borderWidth: 2,
+            borderDash: [5, 5],
+            fill: false,
+            tension: 0.4,
+            pointBackgroundColor: '#A8000D',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2,
+            pointRadius: 3,
+            pointHoverRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false
+        },
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top',
+            align: 'end',
+            labels: {
+              usePointStyle: true,
+              padding: 15,
+              font: { size: 12 }
+            }
+          },
+          tooltip: {
+            backgroundColor: 'rgba(44, 62, 80, 0.95)',
+            padding: 12,
+            titleFont: { size: 13, weight: '600' },
+            bodyFont: { size: 12 },
+            callbacks: {
+              label: function(context) {
+                const value = context.parsed.y;
+                return context.dataset.label + ' : ' + value.toLocaleString('fr-FR') + ' €';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            min: 0,
+            max: 600000,
+            ticks: {
+              stepSize: 100000,
+              callback: function(value) {
+                if (value === 0) return '0 €';
+                return (value / 1000) + ' k€';
+              },
+              font: { size: 11 }
+            },
+            grid: {
+              color: 'rgba(0, 0, 0, 0.05)'
+            }
+          },
+          x: {
+            grid: {
+              display: false
+            },
+            ticks: {
+              font: { size: 11 }
+            }
+          }
+        }
+      }
+    });
+
+    // ✅ Graphique 2 : Répartition du patrimoine (données réalistes)
+    const distributionCtx = document.getElementById('distributionChart').getContext('2d');
+    const distributionChart = new Chart(distributionCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Assurance Vie', 'Épargne Livret A', 'Compte Courant', 'Immobilier', 'Autres'],
+        datasets: [{
+          data: [427020, 25000, 879, 85000, 12101],
+          backgroundColor: [
+            '#DB0011',
+            '#FF1E2D',
+            '#A8000D',
+            '#8B0009',
+            '#FF6B75'
+          ],
+          borderColor: '#ffffff',
+          borderWidth: 3,
+          hoverOffset: 12
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '60%',
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: {
+              padding: 18,
+              usePointStyle: true,
+              pointStyle: 'circle',
+              font: { size: 12 },
+              generateLabels: function(chart) {
+                const data = chart.data;
+                if (data.labels.length && data.datasets.length) {
+                  const total = data.datasets[0].data.reduce((a, b) => a + b, 0);
+                  return data.labels.map((label, i) => {
+                    const value = data.datasets[0].data[i];
+                    const percentage = ((value / total) * 100).toFixed(1);
+                    return {
+                      text: label + ' (' + percentage + '%)',
+                      fillStyle: data.datasets[0].backgroundColor[i],
+                      strokeStyle: data.datasets[0].backgroundColor[i],
+                      lineWidth: 0,
+                      pointStyle: 'circle',
+                      hidden: false,
+                      index: i
+                    };
+                  });
+                }
+                return [];
+              }
+            }
+          },
+          tooltip: {
+            backgroundColor: 'rgba(44, 62, 80, 0.95)',
+            padding: 12,
+            titleFont: { size: 13, weight: '600' },
+            bodyFont: { size: 12 },
+            callbacks: {
+              label: function(context) {
+                const value = context.parsed;
+                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                const percentage = ((value / total) * 100).toFixed(1);
+                return context.label + ' : ' + value.toLocaleString('fr-FR') + ' € (' + percentage + '%)';
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

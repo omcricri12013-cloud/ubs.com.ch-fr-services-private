@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../cdn.jsdelivr.net/npm/bootstrap%404.0.0/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <title>Connexion - UBS</title>
+
+    <!-- ✅ Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/UBS_Logo.png" />
+    <link rel="apple-touch-icon" href="assets/images/UBS_Logo.png" />
+
+    <style>
+:root {
+ --primary-color: #DB0011;       /* Rouge UBS */
+ --secondary-color: #A8000D;     /* Rouge foncé UBS */
+ --accent-color: #FF1E2D;        /* Rouge clair pour les accents */
+ --background-color: #ffffff;    /* Fond blanc */
+ --bg-soft: #f5f5f5;
+ --text-primary: #2c3e50;
+ --text-secondary: #6c757d;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fond décoratif très léger (comme index.html) */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(219, 0, 17, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(168, 0, 13, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(219, 0, 17, 0.02) 0%, transparent 50%);
+    animation: float 6s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.container {
+    background: #ffffff;
+    padding: 3rem 2.5rem;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    width: 90%;
+    max-width: 440px;
+    position: relative;
+    z-index: 2;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.logo {
+    margin-bottom: 2rem;
+    width: 180px;
+    height: auto;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+    animation: logoFloat 3s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.25));
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.form-title {
+    color: var(--text-primary);
+    font-size: 1.6rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    position: relative;
+}
+
+.form-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 2px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: #ffffff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(219, 0, 17, 0.1);
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+input[type="text"]:hover:not(:focus) {
+    border-color: #d1d5db;
+    transform: translateY(-1px);
+}
+
+.password-display {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+    letter-spacing: 8px;
+    color: var(--text-primary);
+    min-height: 30px;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin: 2rem 0;
+    padding: 1rem;
+    background: var(--bg-soft);
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.keypad button {
+    padding: 1.2rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border: 2px solid #f3f4f6;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    color: var(--text-primary);
+}
+
+.keypad button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(219, 0, 17, 0.1), transparent);
+    transition: left 0.3s;
+}
+
+.keypad button:hover::before {
+    left: 100%;
+}
+
+.keypad button:hover {
+    background: rgba(219, 0, 17, 0.08);
+    border-color: var(--primary-color);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 12px rgba(219, 0, 17, 0.15);
+}
+
+.keypad button:active {
+    transform: translateY(0) scale(0.98);
+    transition: all 0.1s ease;
+}
+
+input[type="submit"] {
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 20px rgba(219, 0, 17, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+input[type="submit"]:hover::before {
+    left: 100%;
+}
+
+input[type="submit"]:hover {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(219, 0, 17, 0.4);
+}
+
+input[type="submit"]:active {
+    transform: translateY(0);
+    transition: all 0.1s ease;
+}
+
+@media screen and (max-width: 480px) {
+    .container {
+        width: 95%;
+        padding: 1.5rem;
+    }
+
+    .logo {
+        width: 150px;
+    }
+
+    .keypad button {
+        padding: 0.875rem;
+        font-size: 1.125rem;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="assets/images/UBS_Logo.png" alt="UBS" class="logo">
+        <form id="login-form">
+            <div class="form-title">Accès à votre espace client</div>
+            
+            <label for="identifiant">Identifiant</label>
+            <input type="text" id="identifiant" name="identifiant" required placeholder="Entrez votre identifiant">
+            
+            <label for="motdepasse">Code secret</label>
+            <div id="password-display" class="password-display"></div>
+            
+            <div class="keypad" id="keypad">
+                <!-- Les boutons seront générés par JavaScript -->
+            </div>
+            
+            <input type="hidden" id="motdepasse" name="motdepasse">
+            <input type="submit" value="Se connecter">
+        </form>
+    </div>
+
+    <script>
+        function addToPassword(number) {
+            var passwordField = document.getElementById('motdepasse');
+            passwordField.value += number;
+            updatePasswordDisplay();
+        }
+
+        function clearPassword() {
+            var passwordField = document.getElementById('motdepasse');
+            passwordField.value = '';
+            updatePasswordDisplay();
+        }
+
+        function backspacePassword() {
+            var passwordField = document.getElementById('motdepasse');
+            passwordField.value = passwordField.value.slice(0, -1);
+            updatePasswordDisplay();
+        }
+
+        function updatePasswordDisplay() {
+            var passwordField = document.getElementById('motdepasse');
+            var displayField = document.getElementById('password-display');
+            displayField.textContent = '•'.repeat(passwordField.value.length);
+        }
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function createKeypad() {
+            const keypadContainer = document.getElementById('keypad');
+            const buttons = [
+                { label: '1', onClick: "addToPassword('1')" },
+                { label: '2', onClick: "addToPassword('2')" },
+                { label: '3', onClick: "addToPassword('3')" },
+                { label: '4', onClick: "addToPassword('4')" },
+                { label: '5', onClick: "addToPassword('5')" },
+                { label: '6', onClick: "addToPassword('6')" },
+                { label: '7', onClick: "addToPassword('7')" },
+                { label: '8', onClick: "addToPassword('8')" },
+                { label: '9', onClick: "addToPassword('9')" },
+                { label: '0', onClick: "addToPassword('0')" }
+            ];
+
+            shuffle(buttons);
+            buttons.forEach(button => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.innerHTML = button.label;
+                btn.setAttribute('onclick', button.onClick);
+                keypadContainer.appendChild(btn);
+            });
+
+            const clearBtn = document.createElement('button');
+            clearBtn.type = 'button';
+            clearBtn.innerHTML = 'C';
+            clearBtn.setAttribute('onclick', "clearPassword()");
+            keypadContainer.appendChild(clearBtn);
+
+            const backspaceBtn = document.createElement('button');
+            backspaceBtn.type = 'button';
+            backspaceBtn.innerHTML = '←';
+            backspaceBtn.setAttribute('onclick', "backspacePassword()");
+            keypadContainer.appendChild(backspaceBtn);
+        }
+
+        function validateForm(event) {
+            event.preventDefault();
+            const identifiant = document.getElementById('identifiant').value;
+            const motdepasse = document.getElementById('motdepasse').value;
+            if (identifiant === '8077645109' && motdepasse === '221631') {
+                window.location.href = 'solde.html';
+            } else {
+                alert('Identifiant ou mot de passe incorrect');
+            }
+        }
+
+        window.onload = function() {
+            createKeypad();
+            document.getElementById('login-form').addEventListener('submit', validateForm);
+        }
+    </script>
+</body>
+
+</html>
